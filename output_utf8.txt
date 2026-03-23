@@ -1,0 +1,34 @@
+﻿--- 0. Fetching Wine Quality dataset ---
+
+--- 1. Limpieza de datos ---
+Manejando variables categ≤ricas...
+ -> No se encontraron valores faltantes en el dataset.
+Filtrando outliers usando el mΘtodo IQR...
+ -> Tama±o del dataset tras eliminar outliers: 5024 muestras (originalmente ~6497).
+
+--- 2. Regresi≤n lineal simple ---
+Separando el dataset en Entrenamiento (80%) y Prueba (20%)...
+Escalando las caracterφsticas usando StandardScaler (clave para la regularizaci≤n)...
+Ejecutando K-Fold Cross Validation (K=5) sobre el conjunto de Entrenamiento...
+
+[Modelo 1] Regresi≤n Lineal Simple:
+ -> RMSE Train: 0.7352 | RMSE Validaci≤n: 0.7379
+
+--- 3. Regresi≤n Polin≤mica e hiperparßmetros ---
+Cantidad de variables originales: 11 -> Caracterφsticas polinomiales (Grado 2): 77
+
+[Modelo 2] Regresi≤n Polin≤mica Pura (Grado 2):
+ -> RMSE Train: 0.6883 | RMSE Validaci≤n: 0.7075
+
+[Modelo 3] Evaluando Regularizaci≤n Lasso (L1) en caracterφsticas polin≤micas...
+   Lasso (alpha=0.001) -> RMSE Train: 0.7032 | RMSE Val: 0.7138
+   Lasso (alpha= 0.01) -> RMSE Train: 0.7265 | RMSE Val: 0.7293
+   Lasso (alpha=  0.1) -> RMSE Train: 0.7651 | RMSE Val: 0.7661
+   Lasso (alpha=  1.0) -> RMSE Train: 0.8639 | RMSE Val: 0.8639
+
+--- 4 y 5. Evaluaci≤n Final y Comparaci≤n ---
+El mejor modelo (con Menor RMSE en Validaci≤n) fue:
+ Regresi≤n Polin≤mica Pura (Grado 2)  (RMSE Val = 0.7075)
+
+Reentrenando el mejor modelo con TODO el conjunto de Train y evaluando frente al conjunto de Test...
+ => RMSE en el conjunto de TEST (Datos no vistos): 0.6870
